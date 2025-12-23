@@ -7,9 +7,9 @@ export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center p-4 sm:p-8 overflow-hidden relative">
+    <div className="min-h-screen bg-white flex items-center justify-center p-4 sm:p-8 overflow-hidden relative">
       {/* Optional faint gradient for depth */}
-      <div className="absolute inset-0 bg-radial-gradient from-white/5 to-transparent pointer-events-none opacity-50" />
+      <div className="absolute inset-0 bg-radial-gradient from-black/5 to-transparent pointer-events-none opacity-50" />
 
       <main 
         ref={containerRef}
@@ -23,29 +23,23 @@ export default function Home() {
         />
 
         {/* 
-          Eye Positioning 
-          These coordinates need to be tuned based on the actual image provided.
-          Assuming the image is roughly symmetrical and eyes are in the upper third.
-          
-          Based on the filename "seudoafectivo" and typical face proportions:
-          Left Eye: ~35% X, ~40% Y
-          Right Eye: ~65% X, ~40% Y
-          
-          Adjust these values if the eyes are in different spots on the specific image.
+          Pupils positioned below the face, centered horizontally
+          Left Pupil: ~40% X, ~70% Y
+          Right Pupil: ~60% X, ~70% Y
         */}
         
-        {/* Left Eye (Viewer's Left) */}
+        {/* Left Pupil */}
         <InteractiveEye 
           containerRef={containerRef}
-          eyePosition={{ x: 38, y: 35 }} 
+          eyePosition={{ x: 40, y: 70 }} 
           limitRadius={25}
           className="z-20"
         />
 
-        {/* Right Eye (Viewer's Right) */}
+        {/* Right Pupil */}
         <InteractiveEye 
           containerRef={containerRef}
-          eyePosition={{ x: 62, y: 35 }} 
+          eyePosition={{ x: 60, y: 70 }} 
           limitRadius={25}
           className="z-20"
         />
@@ -53,7 +47,7 @@ export default function Home() {
 
       {/* Aesthetic Footer/Label */}
       <footer className="absolute bottom-8 left-0 right-0 text-center pointer-events-none">
-        <p className="text-white/20 font-display text-sm tracking-[0.5em] uppercase">
+        <p className="text-black/20 font-display text-sm tracking-[0.5em] uppercase">
           Seudoafectivo
         </p>
       </footer>

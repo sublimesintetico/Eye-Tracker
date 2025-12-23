@@ -58,7 +58,7 @@ export function InteractiveEye({ className, containerRef, eyePosition, limitRadi
 
   return (
     <div 
-      className={`absolute w-[8%] aspect-square flex items-center justify-center pointer-events-none ${className}`}
+      className={`absolute w-[1.6%] aspect-square flex items-center justify-center pointer-events-none ${className}`}
       style={{
         left: `${eyePosition.x}%`,
         top: `${eyePosition.y}%`,

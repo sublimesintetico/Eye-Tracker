@@ -5,19 +5,19 @@
 @tailwind utilities;
 
 :root {
-  /* Minimalist Dark Mode Palette */
-  --background: 0 0% 0%; /* Pure Black */
-  --foreground: 0 0% 100%; /* Pure White */
+  /* Minimalist Light Mode Palette */
+  --background: 0 0% 100%; /* Pure White */
+  --foreground: 0 0% 0%; /* Pure Black */
   
-  --primary: 0 0% 100%;
-  --primary-foreground: 0 0% 0%;
+  --primary: 0 0% 0%;
+  --primary-foreground: 0 0% 100%;
   
-  --muted: 0 0% 20%;
-  --muted-foreground: 0 0% 60%;
+  --muted: 0 0% 80%;
+  --muted-foreground: 0 0% 40%;
   
-  --border: 0 0% 20%;
-  --input: 0 0% 20%;
-  --ring: 0 0% 100%;
+  --border: 0 0% 80%;
+  --input: 0 0% 80%;
+  --ring: 0 0% 0%;
   
   --radius: 0.5rem;
   
