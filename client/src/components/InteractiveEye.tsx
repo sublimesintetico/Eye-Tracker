@@ -9,9 +9,10 @@ interface InteractiveEyeProps {
   eyePosition: { x: number; y: number }; // Percentage relative to face
   limitRadius: number; // Max movement radius in pixels (approximate)
   movementScale?: number; // Scale factor for actual movement (default 1)
+  verticalScale?: number; // Scale factor for vertical movement specifically (default 1)
 }
 
-export function InteractiveEye({ className, containerRef, eyePosition, limitRadius, movementScale = 1 }: InteractiveEyeProps) {
+export function InteractiveEye({ className, containerRef, eyePosition, limitRadius, movementScale = 1, verticalScale = 1 }: InteractiveEyeProps) {
   // Use springs for smooth movement
   const x = useSpring(0, { stiffness: 100, damping: 20, mass: 0.5 });
   const y = useSpring(0, { stiffness: 100, damping: 20, mass: 0.5 });
@@ -47,7 +48,7 @@ export function InteractiveEye({ className, containerRef, eyePosition, limitRadi
       const moveDist = Math.min(distance, maxDist);
       
       const moveX = Math.cos(angle) * moveDist * movementScale;
-      const moveY = Math.sin(angle) * moveDist * movementScale;
+      const moveY = Math.sin(angle) * moveDist * movementScale * verticalScale;
 
       x.set(moveX);
       y.set(moveY);
