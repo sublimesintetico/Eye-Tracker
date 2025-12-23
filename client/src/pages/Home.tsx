@@ -31,7 +31,7 @@ export default function Home() {
         {/* Left Pupil */}
         <InteractiveEye 
           containerRef={containerRef}
-          eyePosition={{ x: 48, y: 50 }} 
+          eyePosition={{ x: 42, y: 50 }} 
           limitRadius={25}
           movementScale={0.5}
           className="z-0"
