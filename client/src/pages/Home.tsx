@@ -34,7 +34,7 @@ export default function Home() {
           eyePosition={{ x: 42, y: 50 }} 
           limitRadius={25}
           movementScale={0.5}
-          verticalScale={0.67}
+          verticalScale={0.45}
           className="z-0"
         />
 
@@ -44,7 +44,7 @@ export default function Home() {
           eyePosition={{ x: 58, y: 50 }} 
           limitRadius={25}
           movementScale={0.5}
-          verticalScale={0.67}
+          verticalScale={0.45}
           className="z-0"
         />
       </main>
