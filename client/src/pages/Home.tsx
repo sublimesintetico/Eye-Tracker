@@ -23,25 +23,25 @@ export default function Home() {
         />
 
         {/* 
-          Pupils positioned below the face, centered horizontally
-          Left Pupil: ~40% X, ~70% Y
-          Right Pupil: ~60% X, ~70% Y
+          Pupils positioned vertically centered, underneath the image
+          Left Pupil: ~40% X, ~50% Y
+          Right Pupil: ~60% X, ~50% Y
         */}
         
         {/* Left Pupil */}
         <InteractiveEye 
           containerRef={containerRef}
-          eyePosition={{ x: 40, y: 70 }} 
+          eyePosition={{ x: 40, y: 50 }} 
           limitRadius={25}
-          className="z-20"
+          className="z-0"
         />
 
         {/* Right Pupil */}
         <InteractiveEye 
           containerRef={containerRef}
-          eyePosition={{ x: 60, y: 70 }} 
+          eyePosition={{ x: 60, y: 50 }} 
           limitRadius={25}
-          className="z-20"
+          className="z-0"
         />
       </main>
 
