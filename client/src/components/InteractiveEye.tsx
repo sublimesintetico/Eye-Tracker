@@ -8,9 +8,10 @@ interface InteractiveEyeProps {
   containerRef: React.RefObject<HTMLDivElement>;
   eyePosition: { x: number; y: number }; // Percentage relative to face
   limitRadius: number; // Max movement radius in pixels (approximate)
+  movementScale?: number; // Scale factor for actual movement (default 1)
 }
 
-export function InteractiveEye({ className, containerRef, eyePosition, limitRadius }: InteractiveEyeProps) {
+export function InteractiveEye({ className, containerRef, eyePosition, limitRadius, movementScale = 1 }: InteractiveEyeProps) {
   // Use springs for smooth movement
   const x = useSpring(0, { stiffness: 100, damping: 20, mass: 0.5 });
   const y = useSpring(0, { stiffness: 100, damping: 20, mass: 0.5 });
@@ -45,8 +46,8 @@ export function InteractiveEye({ className, containerRef, eyePosition, limitRadi
       // We use a non-linear falloff (Math.min) so it follows closely then stops
       const moveDist = Math.min(distance, maxDist);
       
-      const moveX = Math.cos(angle) * moveDist;
-      const moveY = Math.sin(angle) * moveDist;
+      const moveX = Math.cos(angle) * moveDist * movementScale;
+      const moveY = Math.sin(angle) * moveDist * movementScale;
 
       x.set(moveX);
       y.set(moveY);

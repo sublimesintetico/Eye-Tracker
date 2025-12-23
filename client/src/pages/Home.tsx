@@ -32,7 +32,8 @@ export default function Home() {
         <InteractiveEye 
           containerRef={containerRef}
           eyePosition={{ x: 40, y: 50 }} 
-          limitRadius={10}
+          limitRadius={25}
+          movementScale={0.5}
           className="z-0"
         />
 
@@ -40,7 +41,8 @@ export default function Home() {
         <InteractiveEye 
           containerRef={containerRef}
           eyePosition={{ x: 60, y: 50 }} 
-          limitRadius={10}
+          limitRadius={25}
+          movementScale={0.5}
           className="z-0"
         />
       </main>
